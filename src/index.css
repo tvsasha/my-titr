@@ -1,0 +1,85 @@
+:root {
+  --gold: #f3d082;
+}
+
+body, html {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, #1e3c72 0%, #2a5298 100%);
+  color: white; font-family: 'Arial', sans-serif; overflow: hidden;
+}
+
+.broadcast-container {
+  width: 100vw; height: 100vh; position: relative;
+}
+
+.admin-nav {
+  position: absolute; top: 10px; left: 10px; z-index: 9999; display: flex; gap: 5px;
+}
+.admin-nav button { padding: 5px 10px; opacity: 0.3; }
+.admin-nav button:hover { opacity: 1; }
+
+/* Сетка для слайд-шоу */
+.stage-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* Левая часть чуть шире */
+  width: 100%; height: 100%; align-items: center;
+}
+
+/* Левая часть: Фото с рамкой */
+.content-left {
+  display: flex; justify-content: flex-end; padding-right: 50px;
+}
+.photo-slider-frame {
+  width: 500px; height: 700px;
+  border: 10px solid white;
+  transform: rotate(-3deg); /* Легкий наклон как на видео */
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  background: #eee;
+}
+.main-slide img {
+  width: 500px; height: 680px; object-fit: cover;
+}
+
+/* Правая часть: QR */
+.content-right {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.qr-section { text-align: center; }
+.qr-text { font-size: 40px; font-weight: bold; margin-bottom: 20px; letter-spacing: 2px; }
+.qr-image { 
+  width: 350px; height: 350px; background: white; padding: 20px; border-radius: 10px;
+}
+
+/* Экраны победителей */
+.winner-overlay, .winners-row-stage {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.2);
+}
+
+.title-gold {
+  font-size: 80px; color: var(--gold); text-shadow: 2px 2px 10px rgba(0,0,0,0.5); margin-bottom: 40px;
+}
+
+/* Круглые маски из видео */
+.winner-avatar-wrapper {
+  width: 400px; height: 400px;
+  border-radius: 50%; border: 15px solid #ff4b91; /* Розовая обводка как на видео */
+  overflow: hidden; box-shadow: 0 0 50px rgba(255, 75, 145, 0.5);
+}
+.winner-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+
+.winner-phone {
+  margin-top: 30px; font-size: 50px; background: white; color: black;
+  padding: 10px 40px; border-radius: 50px; font-weight: bold;
+}
+
+/* Топ 3 */
+.winners-flex { display: flex; gap: 40px; }
+.winner-item { display: flex; flex-direction: column; align-items: center; }
+.avatar-frame {
+  width: 250px; height: 250px; border-radius: 50%;
+  border: 8px solid #ff4b91; overflow: hidden;
+}
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+.winner-name-label { margin-top: 20px; font-size: 30px; font-weight: bold; }
